@@ -123,3 +123,27 @@ reject("Invalid username or password");
 // loginUser();
 
 
+async function main() {
+    const response = await fetch("https://dummyjson.com/todos")
+    const data = await response.json()
+
+    data?.todos.forEach((todoObj) => {
+        const div = document.createElement("div")
+        
+        const h2 = document.createElement("h2")
+        h2.innerHTML = todoObj.todo
+
+        const p = document.createElement("p")
+        p.innerHTML = todoObj.completed
+
+        div.append(h2)
+        div.append(p)
+
+        document.querySelector("h1").append(div)
+    })
+
+
+
+}
+
+main()
